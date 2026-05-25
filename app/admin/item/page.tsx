@@ -463,15 +463,6 @@ export default function ItemAdminPage() {
           </div>
           <div className="flex gap-2">
             <button
-              onClick={() => refetchItems()}
-              className="flex items-center justify-center p-2.5 rounded-xl border border-secondary-border bg-card-bg text-muted-text hover:bg-secondary hover:text-primary transition-all cursor-pointer shadow-sm"
-              title="Refresh items"
-            >
-              <svg className={`h-5 w-5 ${itemsLoading ? "animate-spin text-primary" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.2" />
-              </svg>
-            </button>
-            <button
               onClick={() => {
                 setOpError(null);
                 setCreateForm({
@@ -524,11 +515,10 @@ export default function ItemAdminPage() {
         <div className="flex flex-wrap gap-2 mb-6">
           <button
             onClick={() => setActiveFilter("all")}
-            className={`rounded-xl py-1.5 px-4 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm ${
-              activeFilter === "all"
-                ? "bg-primary text-white shadow-md shadow-primary/20"
-                : "bg-card-bg text-muted-text border border-card-border hover:bg-secondary hover:text-foreground"
-            }`}
+            className={`rounded-xl py-1.5 px-4 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm ${activeFilter === "all"
+              ? "bg-primary text-white shadow-md shadow-primary/20"
+              : "bg-card-bg text-muted-text border border-card-border hover:bg-secondary hover:text-foreground"
+              }`}
           >
             Show All
           </button>
@@ -536,11 +526,10 @@ export default function ItemAdminPage() {
             <button
               key={r.key}
               onClick={() => setActiveFilter(r.key)}
-              className={`rounded-xl py-1.5 px-4 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm ${
-                activeFilter === r.key
-                  ? "bg-primary text-white shadow-md shadow-primary/20"
-                  : "bg-card-bg text-muted-text border border-card-border hover:bg-secondary hover:text-foreground"
-              }`}
+              className={`rounded-xl py-1.5 px-4 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm ${activeFilter === r.key
+                ? "bg-primary text-white shadow-md shadow-primary/20"
+                : "bg-card-bg text-muted-text border border-card-border hover:bg-secondary hover:text-foreground"
+                }`}
             >
               {r.label}
             </button>
