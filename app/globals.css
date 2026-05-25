@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cozy warm game colors based on mockup */
+  --background-start: #FCEEEB;      /* Soft pale rose/blush pink */
+  --background-end: #FFF6EE;        /* Soft warm cream/peach */
+  --background: #FFF6EE;            /* Fallback background */
+  --foreground: #5D4037;            /* Rich dark cocoa brown text */
+  --card-bg: #FFFBF9;               /* Clean very light cream-pink */
+  --card-border: #E8C5B3;           /* Cozy peach-brown card/modal border */
+  --primary: #FF5083;               /* Vibrant hot pink primary button */
+  --primary-hover: #E03E6C;         /* Hot pink button hover */
+  --primary-foreground: #FFFFFF;
+  --secondary: #FAF1E8;             /* Light warm beige/peach secondary container */
+  --secondary-border: #E5C3B2;      /* Medium warm beige border */
+  --secondary-text: #8D6E63;        /* Muted warm brown text */
+  --muted: #8D6E63;                 /* Muted text color */
 }
 
 @theme inline {
+  --color-background-start: var(--background-start);
+  --color-background-end: var(--background-end);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-border: var(--secondary-border);
+  --color-secondary-text: var(--secondary-text);
+  --color-muted-text: var(--muted);
+  
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: linear-gradient(180deg, var(--background-start) 0%, var(--background-end) 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
